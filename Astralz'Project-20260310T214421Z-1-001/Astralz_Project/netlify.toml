@@ -1,0 +1,44 @@
+# Configuration pour Netlify
+
+# Commande de build (si nécessaire)
+build:
+  command: "echo 'No build needed for static site'"
+  publish: "."
+
+# Redirection 404 vers la page d'erreur
+[[redirects]]
+  from = "/*"
+  to = "/404.html"
+  status = 404
+
+# Cache headers pour optimisation
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"
+
+# Cache long-terme pour les assets
+[[headers]]
+  for = "/css/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000"
+
+[[headers]]
+  for = "/js/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000"
+
+# Headers de sécurité
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+    X-Content-Type-Options = "nosniff"
+    X-XSS-Protection = "1; mode=block"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "geolocation=(), microphone=(), camera=()"

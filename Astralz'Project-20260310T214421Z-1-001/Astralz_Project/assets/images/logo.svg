@@ -1,0 +1,151 @@
+<svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+        <!-- Gradients principaux -->
+        <radialGradient id="mainGrad" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" style="stop-color:#c4b5fd;stop-opacity:1" />
+            <stop offset="50%" style="stop-color:#8b5cf6;stop-opacity:1" />
+            <stop offset="100%" style="stop-color:#6366f1;stop-opacity:0.9" />
+        </radialGradient>
+        
+        <linearGradient id="glowGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#c4b5fd;stop-opacity:1" />
+            <stop offset="50%" style="stop-color:#a78bfa;stop-opacity:1" />
+            <stop offset="100%" style="stop-color:#8b5cf6;stop-opacity:1" />
+        </linearGradient>
+        
+        <linearGradient id="brightGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#e9d5ff;stop-opacity:1" />
+            <stop offset="100%" style="stop-color:#a78bfa;stop-opacity:1" />
+        </linearGradient>
+        
+        <!-- Filtres -->
+        <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="4" result="coloredBlur"/>
+            <feMerge>
+                <feMergeNode in="coloredBlur"/>
+                <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+        </filter>
+        
+        <filter id="strongGlow" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="8" result="coloredBlur"/>
+            <feMerge>
+                <feMergeNode in="coloredBlur"/>
+                <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+        </filter>
+        
+        <filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+            <feMerge>
+                <feMergeNode in="coloredBlur"/>
+                <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+        </filter>
+    </defs>
+    
+    <!-- Background circles with gradient -->
+    <circle cx="150" cy="150" r="145" fill="url(#mainGrad)" opacity="0.12"/>
+    <circle cx="150" cy="150" r="138" fill="none" stroke="url(#glowGrad)" stroke-width="0.8" opacity="0.25" filter="url(#softGlow)"/>
+    <circle cx="150" cy="150" r="130" fill="none" stroke="url(#glowGrad)" stroke-width="0.5" opacity="0.15"/>
+    
+    <!-- Outer accent circle -->
+    <circle cx="150" cy="150" r="142" fill="none" stroke="url(#brightGrad)" stroke-width="1" opacity="0.3" filter="url(#glow)"/>
+    
+    <!-- Circuit board - Horizontal lines (enhanced) -->
+    <g stroke="url(#glowGrad)" stroke-width="3" fill="none" opacity="0.75" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="70" y1="90" x2="230" y2="90"/>
+        <line x1="70" y1="150" x2="230" y2="150"/>
+        <line x1="70" y1="210" x2="230" y2="210"/>
+    </g>
+    
+    <!-- Circuit board - Vertical lines (enhanced) -->
+    <g stroke="url(#glowGrad)" stroke-width="3" fill="none" opacity="0.75" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="110" y1="50" x2="110" y2="250"/>
+        <line x1="150" y1="50" x2="150" y2="250"/>
+        <line x1="190" y1="50" x2="190" y2="250"/>
+    </g>
+    
+    <!-- Diagonal connections -->
+    <g stroke="url(#glowGrad)" stroke-width="2" fill="none" opacity="0.6" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="110" y1="90" x2="150" y2="150"/>
+        <line x1="190" y1="90" x2="150" y2="150"/>
+        <line x1="150" y1="150" x2="110" y2="210"/>
+        <line x1="150" y1="150" x2="190" y2="210"/>
+    </g>
+    
+    <!-- Connection nodes with multiple layers for depth -->
+    <g fill="url(#glowGrad)" filter="url(#strongGlow)" opacity="0.9">
+        <!-- Top row -->
+        <circle cx="110" cy="90" r="8"/>
+        <circle cx="150" cy="90" r="8"/>
+        <circle cx="190" cy="90" r="8"/>
+        
+        <!-- Middle row -->
+        <circle cx="80" cy="150" r="7"/>
+        <circle cx="220" cy="150" r="7"/>
+        
+        <!-- Bottom row -->
+        <circle cx="110" cy="210" r="8"/>
+        <circle cx="150" cy="210" r="8"/>
+        <circle cx="190" cy="210" r="8"/>
+    </g>
+    
+    <!-- Connection nodes - inner bright layer -->
+    <g fill="url(#brightGrad)" filter="url(#glow)" opacity="0.95">
+        <circle cx="110" cy="90" r="5.5"/>
+        <circle cx="150" cy="90" r="5.5"/>
+        <circle cx="190" cy="90" r="5.5"/>
+        
+        <circle cx="80" cy="150" r="4.5"/>
+        <circle cx="220" cy="150" r="4.5"/>
+        
+        <circle cx="110" cy="210" r="5.5"/>
+        <circle cx="150" cy="210" r="5.5"/>
+        <circle cx="190" cy="210" r="5.5"/>
+    </g>
+    
+    <!-- Central core - main focal point -->
+    <circle cx="150" cy="150" r="14" fill="url(#brightGrad)" filter="url(#strongGlow)" opacity="0.95"/>
+    <circle cx="150" cy="150" r="10" fill="url(#glowGrad)" opacity="0.85"/>
+    <circle cx="150" cy="150" r="6" fill="url(#brightGrad)" opacity="0.9" filter="url(#glow)"/>
+    
+    <!-- Central spark/flash effect - enhanced -->
+    <g fill="url(#brightGrad)" opacity="0.95" filter="url(#strongGlow)">
+        <polygon points="150,135 156,146 170,152 156,158 150,169 144,158 130,152 144,146"/>
+    </g>
+    
+    <!-- Code brackets left - enhanced -->
+    <g stroke="url(#glowGrad)" stroke-width="3" fill="none" opacity="0.85" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)">
+        <path d="M 45 110 L 35 110 L 35 190 L 45 190"/>
+    </g>
+    
+    <!-- Code brackets right - enhanced -->
+    <g stroke="url(#glowGrad)" stroke-width="3" fill="none" opacity="0.85" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)">
+        <path d="M 255 110 L 265 110 L 265 190 L 255 190"/>
+    </g>
+    
+    <!-- Primary decorative accent dots -->
+    <g fill="url(#brightGrad)" opacity="0.7" filter="url(#strongGlow)">
+        <circle cx="25" cy="150" r="4"/>
+        <circle cx="275" cy="150" r="4"/>
+        <circle cx="150" cy="25" r="4"/>
+        <circle cx="150" cy="275" r="4"/>
+    </g>
+    
+    <!-- Secondary accent dots -->
+    <g fill="url(#glowGrad)" opacity="0.5" filter="url(#glow)">
+        <circle cx="60" cy="60" r="2.5"/>
+        <circle cx="240" cy="60" r="2.5"/>
+        <circle cx="60" cy="240" r="2.5"/>
+        <circle cx="240" cy="240" r="2.5"/>
+    </g>
+    
+    <!-- Tiny center accent dots -->
+    <g fill="url(#brightGrad)" opacity="0.6" filter="url(#glow)">
+        <circle cx="150" cy="115" r="2"/>
+        <circle cx="150" cy="185" r="2"/>
+        <circle cx="120" cy="150" r="2"/>
+        <circle cx="180" cy="150" r="2"/>
+    </g>
+</svg>

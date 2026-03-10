@@ -1,0 +1,10 @@
+# Routes de redirection pour Netlify
+
+# Rediriger les pages manquantes vers 404
+/*    /404.html   404
+
+# Optionnel : redirection pour URLs sans .html
+# pages/about      /pages/about.html   200
+# pages/projects   /pages/projects.html 200
+# pages/technologies /pages/technologies.html 200
+# pages/contact    /pages/contact.html  200
